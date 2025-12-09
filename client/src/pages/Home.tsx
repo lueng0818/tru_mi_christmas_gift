@@ -1,25 +1,284 @@
+import { Section } from "@/components/Section";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight, Gift, Heart, MessageCircle, Sparkles, Clock, Gem } from "lucide-react";
+import { motion } from "framer-motion";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const BOOKING_URL = "https://forms.gle/aHzME46Lq8raHD7G7";
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const scrollToBooking = () => {
+    const element = document.getElementById("booking");
+    element?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div className="min-h-screen flex flex-col font-sans text-foreground">
+      {/* Hero Section */}
+      <div className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center z-0"
+          style={{ backgroundImage: "url('/images/hero-banner.png')" }}
+        >
+          <div className="absolute inset-0 bg-white/30 backdrop-blur-[1px]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/90" />
+        </div>
+
+        <div className="container relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+          >
+            <span className="inline-block py-1 px-3 rounded-full bg-white/60 backdrop-blur-sm border border-primary/20 text-primary-foreground text-sm tracking-widest uppercase mb-6 shadow-sm">
+              Tru-Mi Christmas Collection
+            </span>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-foreground mb-6 leading-tight">
+              聖誕故事禮盒
+              <span className="block text-2xl md:text-4xl mt-4 font-light italic text-muted-foreground font-script">
+                一份永不將就的承諾
+              </span>
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+              今年，別再送出那些終將被遺忘在抽屜裡的飾品。<br/>
+              讓這份禮物，成為一份未完待續、專屬妳們的感動。
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button 
+                size="lg" 
+                className="rounded-full px-8 py-6 text-lg bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all duration-300 group"
+                onClick={() => window.open(BOOKING_URL, "_blank")}
+              >
+                預約限量禮盒
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <span className="text-sm text-muted-foreground italic">
+                *保證 12/25 前送達
+              </span>
+            </div>
+          </motion.div>
+        </div>
+        
+        <motion.div 
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground/50 animate-bounce"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+        >
+          <span className="text-sm tracking-widest uppercase">Scroll to Explore</span>
+        </motion.div>
+      </div>
+
+      {/* Empathy Section */}
+      <Section background="white" className="text-center">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-serif mb-8 text-foreground">
+            妳的聖誕焦慮，我們懂 ～
+          </h2>
+          <div className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              💔 妳是不是還沒找到那份「心動」的禮物？<br/>
+              如果答案是「還沒」，那妳的心聲，我們完全理解。
+            </p>
+            <p>
+              逛遍了百貨、滑遍了網站，看見的是精緻卻千篇一律的商品。<br/>
+              或許，你渴望的不是一件物品，<br/>
+              而是一份能真正懂你、能承載這一年笑與淚的「傾聽」。
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* Product Concept Section */}
+      <Section 
+        background="image" 
+        backgroundImage="/images/story-bg.png"
+        className="py-24"
+      >
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="order-2 md:order-1">
+            <div className="relative">
+              <div className="absolute -inset-4 bg-primary/10 rounded-full blur-3xl" />
+              <img 
+                src="/images/gift-content.png" 
+                alt="Gift Box Content" 
+                className="relative rounded-2xl shadow-2xl border-4 border-white rotate-2 hover:rotate-0 transition-transform duration-700"
+              />
+            </div>
+          </div>
+          <div className="order-1 md:order-2 space-y-8">
+            <h2 className="text-3xl md:text-5xl font-serif leading-tight">
+              不是現貨，<br/>
+              而是一份<span className="text-primary italic">「共同創作」</span>的邀請卡。
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              為妳的摯愛（或自己），預定了一場「故事轉譯體驗」。<br/>
+              你會在 12/25 收到：精緻的聖誕禮盒（有著設計師親筆信函、故事訂製憑證卡、諮詢預約連結）。
+            </p>
+            <ul className="space-y-4">
+              {[
+                "在聖誕節，能有儀式感地交付",
+                "讓收禮人自己設計禮物，保證不會出錯",
+                "零誤差承諾！製作前，收到提案書、3D圖與一比一蠟模型"
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <div className="mt-1 p-1 rounded-full bg-primary/20 text-primary">
+                    <Gift className="w-4 h-4" />
+                  </div>
+                  <span className="text-lg">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Stories Section */}
+      <Section background="muted" className="py-24">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-serif mb-4">真實故事的感動</h2>
+          <p className="text-muted-foreground italic font-serif text-xl">Every piece tells a story.</p>
+        </div>
+        
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {[
+            {
+              title: "愛的無限延伸",
+              subtitle: "獻給尋求永恆承諾的伴侶",
+              story: "S小姐與老公的緣分很神奇，生命中有著大小的交集，彼此卻擦肩而過，直到命運的紅線牽起兩人的手！像極了莫比烏斯環，在彎彎繞繞後，必會相遇...並許下承諾，不管將來多少困難，像鑽石般的幸福時刻，一直會有，也一定會在！",
+              icon: <Heart className="w-6 h-6 text-secondary" />
+            },
+            {
+              title: "創造自我",
+              subtitle: "獻給渴望自我療癒與「心錨」的妳",
+              story: "H小姐說，為了符合期待，生命都是「應該要...」！現在更想關注自己，回到「我想要...」這是她送給自己的生日禮物，想像無限的貓一樣，自由、獨立、無框架，活在當下～貓尾巴捲一圈，最後有個小鑽，代表只要相信自己，就能全身閃耀。",
+              icon: <Sparkles className="w-6 h-6 text-secondary" />
+            },
+            {
+              title: "海龜的約定",
+              subtitle: "獻給正在經歷遠距離的你們",
+              story: "訂製戒指的是J先生，女友叫飛飛，因為一個在台灣，一個在香港，時常飛來飛去，所以給女友取的小名，兩人都很喜歡海龜，去年12月他們決定結婚了！婚戒上，有著兩人喜歡的海龜，戒腳的波紋，是海浪的形狀，因為海龜會在海裡悠遊，也因為兩人的愛隔著片台灣海峽，戒指內圍有著711Km，是台灣與香港距離...",
+              icon: <MessageCircle className="w-6 h-6 text-secondary" />
+            },
+            {
+              title: "誓言",
+              subtitle: "獻給相信相互扶持，追求平衡關係的你們",
+              story: "一個外向、有主見，另一個安靜且細心，曾期盼能遇見相互扶持的另一半，終於被神聽見，讓兩人相遇！雙面的十字架裡，保有兩人的風格，不犧牲任何一方且相互依靠，中間的鴿子是和平與平安，串連著兩人...",
+              icon: <Gem className="w-6 h-6 text-secondary" />
+            }
+          ].map((caseItem, index) => (
+            <Card key={index} className="border-none shadow-lg hover:shadow-xl transition-shadow duration-300 bg-white/80 backdrop-blur-sm overflow-hidden group">
+              <CardContent className="p-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-3 rounded-full bg-secondary/10 group-hover:bg-secondary/20 transition-colors">
+                    {caseItem.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-serif font-bold text-foreground">{caseItem.title}</h3>
+                    <p className="text-sm text-muted-foreground">{caseItem.subtitle}</p>
+                  </div>
+                </div>
+                <p className="text-muted-foreground leading-relaxed text-justify">
+                  {caseItem.story}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* Process Section */}
+      <Section background="white" id="process">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-serif mb-4">啟動聖誕故事禮盒</h2>
+            <p className="text-muted-foreground">從一份禮盒開始，開啟一段專屬的旅程</p>
+          </div>
+
+          <div className="relative">
+            {/* Connecting Line */}
+            <div className="absolute left-[28px] top-0 bottom-0 w-[2px] bg-primary/20 md:left-1/2 md:-translate-x-1/2" />
+
+            {[
+              { step: "01", title: "購買禮盒", desc: "點擊下方連結，預約限量名額" },
+              { step: "02", title: "寄送禮盒", desc: "禮盒將於 12/25 前 寄送至指定地址" },
+              { step: "03", title: "故事預約", desc: "憑卡預約設計師 Jessica 聊聊妳的故事" },
+              { step: "04", title: "設計與確認", desc: "深度溝通、參與製作、確認 1:1 蠟模型" },
+              { step: "05", title: "淬鍊交付", desc: "確認設計後的 4-12 週，你的故事首飾將於 2026 年交付" }
+            ].map((item, index) => (
+              <div key={index} className={`relative flex items-center gap-8 mb-12 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
+                {/* Timeline Dot */}
+                <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 w-14 h-14 rounded-full bg-white border-4 border-primary/30 flex items-center justify-center z-10 shadow-sm">
+                  <span className="font-serif font-bold text-primary text-lg">{item.step}</span>
+                </div>
+
+                {/* Content */}
+                <div className={`ml-20 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16 md:text-left'}`}>
+                  <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+                  <p className="text-muted-foreground">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-16 p-8 bg-primary/5 rounded-2xl border border-primary/10" id="booking">
+            <h3 className="text-2xl font-serif mb-2 text-primary-foreground font-bold">💎 聖誕故事禮盒 (限量 10 組)</h3>
+            <p className="text-lg mb-8 text-muted-foreground">這份禮物不只是「聖誕快樂」，而是「我懂你的獨一無二與值得！」</p>
+            <Button 
+              size="lg" 
+              className="w-full md:w-auto rounded-full px-12 py-8 text-xl bg-primary hover:bg-primary/90 text-white shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+              onClick={() => window.open(BOOKING_URL, "_blank")}
+            >
+              立即預約這份限量禮物
+            </Button>
+          </div>
+        </div>
+      </Section>
+
+      {/* FAQ Section */}
+      <Section background="muted" className="py-20">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-serif text-center mb-12">常見問題 Q&A</h2>
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {[
+              { q: "聖誕節當天拿不到成品怎麼辦？", a: "禮盒（含憑證卡）保證於 12/25 前寄達。您送出的是「專屬信物」，收禮人可隨時啟動訂製流程。" },
+              { q: "4-12 週的等待會不會太久？", a: "這是我們對品質的承諾。妳將全程參與設計與蠟模確認，將「等待」轉化為「期待」與「共同創作」。" },
+              { q: "預算如果超過禮盒的基礎價怎麼辦？", a: "禮盒已包含所有設計與諮詢服務。若需升材質或額外鑲嵌寶石，只需補上價差即可。" },
+              { q: "可以用長輩的舊珠寶進行改造嗎？", a: "當然可以。珠寶改造正是我們最擅長的服務之一，讓舊愛以嶄新的方式重生。" },
+              { q: "如果收禮人不喜歡這款設計怎麼辦？", a: "這就是我們提供 1:1 蠟雕模型 的意義。正式製作前，我們提供兩次以上的確認與調整機會，確保最終成品零誤差。" }
+            ].map((item, index) => (
+              <AccordionItem key={index} value={`item-${index}`} className="bg-white rounded-lg border-none px-6 shadow-sm">
+                <AccordionTrigger className="text-lg font-medium py-6 hover:text-primary transition-colors text-left">
+                  {item.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground text-base pb-6 leading-relaxed">
+                  {item.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </Section>
+
+      {/* Footer */}
+      <footer className="bg-foreground text-white py-12 text-center">
+        <div className="container">
+          <h2 className="text-3xl font-serif mb-6 font-script">Tru-Mi Jewelry</h2>
+          <p className="text-white/60 mb-8 max-w-md mx-auto">
+            每一件珠寶，都是一個故事的開始。<br/>
+            讓我們為您轉譯生命中那些不可言說的感動。
+          </p>
+          <div className="text-sm text-white/40">
+            &copy; {new Date().getFullYear()} Tru-Mi Jewelry. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

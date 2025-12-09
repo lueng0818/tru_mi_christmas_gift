@@ -20,60 +20,25 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-foreground bg-[#FDFBF7]">
-      {/* Hero Section - Redesigned for Portrait Image */}
-      <div className="relative min-h-screen flex items-center overflow-hidden pt-20 pb-10 lg:py-0">
+      {/* Hero Section - Optimized for Mobile */}
+      <div className="relative min-h-[100dvh] flex items-center overflow-hidden pt-16 pb-10 lg:py-0">
         {/* Background Elements */}
         <div className="absolute top-0 right-0 w-2/3 h-full bg-[#F5F0E6] -skew-x-12 translate-x-1/3 z-0" />
         <div className="absolute top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
 
-        <div className="container relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Text Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="text-center lg:text-left order-2 lg:order-1"
-            >
-              <span className="inline-block py-1.5 px-4 rounded-full bg-white border border-primary/20 text-primary font-medium text-sm tracking-widest uppercase mb-6 shadow-sm">
-                Tru-Mi Christmas Collection
-              </span>
-              <h1 className="text-5xl md:text-6xl xl:text-7xl font-serif text-foreground mb-6 leading-tight">
-                聖誕故事禮盒
-                <span className="block text-2xl md:text-3xl mt-3 font-light italic text-primary/80 font-script">
-                  一份永不將就的承諾
-                </span>
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
-                今年，別再送出那些終將被遺忘在抽屜裡的飾品。<br className="hidden md:block" />
-                讓這份禮物，成為一份未完待續、專屬妳們的感動。
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
-                <Button 
-                  size="lg" 
-                  className="rounded-full px-8 py-6 text-lg bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
-                  onClick={() => window.open(BOOKING_URL, "_blank")}
-                >
-                  預約限量禮盒
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                <span className="text-sm text-muted-foreground italic flex items-center gap-2">
-                  <Clock className="w-4 h-4" /> 保證 12/25 前送達
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Image Content */}
+        <div className="container relative z-10 h-full flex flex-col justify-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Image Content - Mobile: Top, Smaller / Desktop: Right, Full */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.4 }}
-              className="relative order-1 lg:order-2 flex justify-center"
+              className="relative order-1 lg:order-2 flex justify-center mt-4 lg:mt-0"
             >
-              <div className="relative w-full max-w-md lg:max-w-lg aspect-[3/4]">
+              <div className="relative w-[70%] sm:w-[60%] md:w-[50%] lg:w-full max-w-md lg:max-w-lg aspect-[3/4] lg:aspect-[3/4]">
                 {/* Decorative Frame */}
-                <div className="absolute inset-0 border-2 border-secondary/30 rounded-t-[10rem] rounded-b-2xl translate-x-4 translate-y-4" />
+                <div className="absolute inset-0 border-2 border-secondary/30 rounded-t-[10rem] rounded-b-2xl translate-x-3 translate-y-3 lg:translate-x-4 lg:translate-y-4" />
                 
                 {/* Main Image */}
                 <div className="absolute inset-0 rounded-t-[10rem] rounded-b-2xl overflow-hidden shadow-2xl">
@@ -84,13 +49,48 @@ export default function Home() {
                   />
                 </div>
 
-                {/* Floating Badge */}
-                <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-full shadow-xl border border-secondary/20 animate-float">
-                  <div className="w-24 h-24 rounded-full border border-dashed border-secondary flex flex-col items-center justify-center text-center p-2">
-                    <span className="font-serif text-2xl text-primary font-bold">12/25</span>
-                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Delivery</span>
+                {/* Floating Badge - Smaller on Mobile */}
+                <div className="absolute -bottom-4 -left-4 lg:-bottom-6 lg:-left-6 bg-white p-2 lg:p-4 rounded-full shadow-xl border border-secondary/20 animate-float">
+                  <div className="w-16 h-16 lg:w-24 lg:h-24 rounded-full border border-dashed border-secondary flex flex-col items-center justify-center text-center p-1 lg:p-2">
+                    <span className="font-serif text-lg lg:text-2xl text-primary font-bold">12/25</span>
+                    <span className="text-[8px] lg:text-[10px] uppercase tracking-wider text-muted-foreground">Delivery</span>
                   </div>
                 </div>
+              </div>
+            </motion.div>
+
+            {/* Text Content - Mobile: Bottom, Compact / Desktop: Left, Full */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.2 }}
+              className="text-center lg:text-left order-2 lg:order-1"
+            >
+              <span className="inline-block py-1 px-3 lg:py-1.5 lg:px-4 rounded-full bg-white border border-primary/20 text-primary font-medium text-xs lg:text-sm tracking-widest uppercase mb-4 lg:mb-6 shadow-sm">
+                Tru-Mi Christmas Collection
+              </span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-serif text-foreground mb-4 lg:mb-6 leading-tight">
+                聖誕故事禮盒
+                <span className="block text-xl sm:text-2xl md:text-3xl mt-2 lg:mt-3 font-light italic text-primary/80 font-script">
+                  一份永不將就的承諾
+                </span>
+              </h1>
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-6 lg:mb-10 leading-relaxed px-4 lg:px-0">
+                今年，別再送出那些終將被遺忘在抽屜裡的飾品。<br className="hidden md:block" />
+                讓這份禮物，成為一份未完待續、專屬妳們的感動。
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 lg:gap-4 justify-center lg:justify-start items-center">
+                <Button 
+                  size="lg" 
+                  className="w-full sm:w-auto rounded-full px-8 py-6 text-lg bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+                  onClick={() => window.open(BOOKING_URL, "_blank")}
+                >
+                  預約限量禮盒
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+                <span className="text-sm text-muted-foreground italic flex items-center gap-2 mt-2 sm:mt-0">
+                  <Clock className="w-4 h-4" /> 保證 12/25 前送達
+                </span>
               </div>
             </motion.div>
           </div>

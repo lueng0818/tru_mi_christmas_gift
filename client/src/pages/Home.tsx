@@ -300,8 +300,8 @@ export default function Home() {
                 Tru-Mi 取自 <strong>True Me</strong> 的諧音，意指「真實的自己」。
               </p>
               <p>
-                我們相信，首飾不應只是外在的裝飾，<br className="hidden md:block"/>
-                而是收藏人生重要時刻回憶的容器。
+                我們相信，首飾不只是外在的裝飾，<br className="hidden md:block"/>
+                更是收藏人生重要時刻的回憶～
               </p>
               <p className="text-primary font-medium text-2xl font-serif py-4">
                 「傾聽，是設計的靈魂。」

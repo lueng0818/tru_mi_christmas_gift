@@ -279,8 +279,72 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* Designer Section */}
+      <Section background="white" className="py-24 relative overflow-hidden">
+        <div className="container relative z-10">
+          <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+            {/* Designer Image */}
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative"
+            >
+              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
+                <img 
+                  src="/images/designer-jessica.png" 
+                  alt="Jewelry Designer Jessica" 
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                <div className="absolute bottom-6 left-6 text-white">
+                  <span className="block font-script text-3xl mb-1">Jessica</span>
+                  <span className="text-sm tracking-widest uppercase opacity-90">Lead Designer & Storyteller</span>
+                </div>
+              </div>
+              {/* Decorative Elements */}
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-secondary/10 rounded-full blur-2xl -z-10" />
+              <div className="absolute -bottom-6 -left-6 w-40 h-40 bg-primary/5 rounded-full blur-2xl -z-10" />
+            </motion.div>
+
+            {/* Designer Content */}
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="space-y-6"
+            >
+              <span className="text-secondary font-script text-2xl block">Meet the Designer</span>
+              <h2 className="text-4xl font-serif text-foreground leading-tight">
+                傾聽故事，<br/>
+                轉譯成永恆的信物。
+              </h2>
+              <div className="w-16 h-1 bg-primary/20 rounded-full" />
+              
+              <div className="space-y-4 text-muted-foreground leading-relaxed text-lg">
+                <p>
+                  「每一件珠寶背後，都藏著一段值得被記住的故事。我的工作，就是將這些無形的感動，轉化為有形的陪伴。」
+                </p>
+                <p>
+                  我是 Jessica，Tru-Mi 的首席設計師。在過去的十年裡，我聆聽了無數個關於愛、夢想與承諾的故事。我相信，真正的奢華不在於寶石的大小，而在於它所承載的情感重量。
+                </p>
+                <p>
+                  這個聖誕節，我期待能親自聽聽妳的故事，為妳打造那件「世界上獨一無二」的專屬首飾。
+                </p>
+              </div>
+
+              <div className="pt-6">
+                <img src="/images/signature.png" alt="Jessica Signature" className="h-12 opacity-60" />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </Section>
+
       {/* FAQ Section */}
-      <Section background="white" className="py-20">
+      <Section background="muted" className="py-20">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-serif text-center mb-12">常見問題 Q&A</h2>
           <Accordion type="single" collapsible className="w-full space-y-4">

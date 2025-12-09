@@ -279,6 +279,38 @@ export default function Home() {
         </div>
       </Section>
 
+      {/* Brand Story Section */}
+      <Section background="muted" className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "url('/images/story-bg.png')", backgroundSize: 'cover' }} />
+        <div className="container relative z-10 text-center max-w-3xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="text-secondary font-script text-3xl block mb-4">Brand Story</span>
+            <h2 className="text-4xl md:text-5xl font-serif text-foreground mb-8 leading-tight">
+              Tru-Mi 找金工<br/>
+              <span className="text-2xl md:text-3xl italic text-primary/80 mt-3 block font-light">找回真實的自己 (True Me)</span>
+            </h2>
+            <div className="w-24 h-1 bg-primary/20 mx-auto rounded-full mb-10" />
+            <div className="text-lg md:text-xl text-muted-foreground leading-relaxed space-y-6">
+              <p>
+                Tru-Mi 取自 <strong>True Me</strong> 的諧音，意指「真實的自己」。
+              </p>
+              <p>
+                我們相信，首飾不應只是外在的裝飾，<br className="hidden md:block"/>
+                而是收藏人生重要時刻回憶的容器。
+              </p>
+              <p className="text-primary font-medium text-2xl font-serif py-4">
+                「傾聽，是設計的靈魂。」
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </Section>
+
       {/* Designer Section */}
       <Section background="white" className="py-24 relative overflow-hidden">
         <div className="container relative z-10">
@@ -316,25 +348,22 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="space-y-6"
             >
-              <span className="text-secondary font-script text-2xl block">Brand Story</span>
+              <span className="text-secondary font-script text-2xl block">Meet the Designer</span>
               <h2 className="text-4xl font-serif text-foreground leading-tight">
-                Tru-Mi 找金工<br/>
-                <span className="text-2xl italic text-primary/80">找回真實的自己 (True Me)</span>
+                從谷底重生，<br/>
+                用金工找回自己。
               </h2>
               <div className="w-16 h-1 bg-primary/20 rounded-full" />
               
               <div className="space-y-4 text-muted-foreground leading-relaxed text-lg text-justify">
                 <p>
-                  <strong className="text-primary">「傾聽，是設計的靈魂。」</strong>
+                  我是 Jessica，Tru-Mi 的首席設計師。
                 </p>
                 <p>
-                  Tru-Mi 取自 <strong>True Me</strong> 的諧音，意指「真實的自己」。我們相信，首飾不應只是外在的裝飾，而是收藏人生重要時刻回憶的容器。
+                  曾經，我同時失去了感情與事業，陷入人生的谷底。是透過從零開始學習金工與創作，在敲打與淬鍊的過程中，我才一步步把自己「找回來」。
                 </p>
                 <p>
-                  這份信念，源自於設計師 Jessica 的親身經歷。她曾同時失去感情與事業，跌入人生谷底；是透過從零開始學習金工與創作，才一步步把自己「找回來」。
-                </p>
-                <p>
-                  正因為經歷過破碎與重建，Jessica 特別能同理客人的傷痛、迷惘與渴望。她將這份同理心注入每一次的設計中，致力於將妳的故事，轉譯成獨一無二的信物，陪伴妳繼續前行。
+                  正因為經歷過破碎與重建，我特別能同理客人的傷痛、迷惘與渴望。在過去的九年裡，我將這份同理心注入每一次的設計中，致力於將妳的故事，轉譯成獨一無二的信物，陪伴妳繼續前行。
                 </p>
               </div>
 

@@ -316,22 +316,25 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="space-y-6"
             >
-              <span className="text-secondary font-script text-2xl block">Meet the Designer</span>
+              <span className="text-secondary font-script text-2xl block">Brand Story</span>
               <h2 className="text-4xl font-serif text-foreground leading-tight">
-                傾聽故事，<br/>
-                轉譯成永恆的信物。
+                Tru-Mi 找金工<br/>
+                <span className="text-2xl italic text-primary/80">找回真實的自己 (True Me)</span>
               </h2>
               <div className="w-16 h-1 bg-primary/20 rounded-full" />
               
-              <div className="space-y-4 text-muted-foreground leading-relaxed text-lg">
+              <div className="space-y-4 text-muted-foreground leading-relaxed text-lg text-justify">
                 <p>
-                  「每一件珠寶背後，都藏著一段值得被記住的故事。我的工作，就是將這些無形的感動，轉化為有形的陪伴。」
+                  <strong className="text-primary">「傾聽，是設計的靈魂。」</strong>
                 </p>
                 <p>
-                  我是 Jessica，Tru-Mi 的首席設計師。在過去的九年裡，我聆聽了無數個關於愛、夢想與承諾的故事。我相信，真正的奢華不在於寶石的大小，而在於它所承載的情感重量。
+                  Tru-Mi 取自 <strong>True Me</strong> 的諧音，意指「真實的自己」。我們相信，首飾不應只是外在的裝飾，而是收藏人生重要時刻回憶的容器。
                 </p>
                 <p>
-                  這個聖誕節，我期待能親自聽聽妳的故事，為妳打造那件「世界上獨一無二」的專屬首飾。
+                  這份信念，源自於設計師 Jessica 的親身經歷。她曾同時失去感情與事業，跌入人生谷底；是透過從零開始學習金工與創作，才一步步把自己「找回來」。
+                </p>
+                <p>
+                  正因為經歷過破碎與重建，Jessica 特別能同理客人的傷痛、迷惘與渴望。她將這份同理心注入每一次的設計中，致力於將妳的故事，轉譯成獨一無二的信物，陪伴妳繼續前行。
                 </p>
               </div>
 

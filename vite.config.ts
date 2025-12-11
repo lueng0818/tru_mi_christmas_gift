@@ -9,6 +9,7 @@ import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime()];
 
 export default defineConfig({
+  base: "/tru_mi_christmas_gift/",  // 👈 請加入這一行，這是關鍵！
   plugins,
   resolve: {
     alias: {
